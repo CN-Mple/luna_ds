@@ -30,10 +30,10 @@ void luna_dlist_delete(struct d_list *list, struct d_node *node);
 #define container_of(ptr, type, member) \
 			((type *)((char *)(ptr) - offsetof(type, member)))
 
-#define luna_dlist_for_each(list, node) \
+#define luna_dlist_foreach(list, node) \
 			for (node = (list)->head.next; node != &(list)->head; node = node->next)
 
-#define luna_dlist_for_each_safe(list, node, next_node) \
+#define luna_dlist_foreach_safe(list, node, next_node) \
 			for (node = (list)->head.next, next_node = node->next; \
 				node != &(list)->head; \
 				node = next_node, next_node = node->next)
