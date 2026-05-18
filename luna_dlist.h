@@ -22,6 +22,9 @@ void luna_dlist_init(struct d_list *list);
 uint32_t luna_dlist_size(struct d_list *list);
 bool luna_dlist_is_empty(const struct d_list *list);
 
+struct d_node *luna_dlist_peek_head(struct d_list *list);
+struct d_node *luna_dlist_peek_tail(struct d_list *list);
+
 void luna_dlist_add_head(struct d_list *list, struct d_node *node);
 void luna_dlist_add_tail(struct d_list *list, struct d_node *node);
 
@@ -63,6 +66,16 @@ bool luna_dlist_is_empty(const struct d_list *list)
 uint32_t luna_dlist_size(struct d_list *list)
 {
 	return list->count;
+}
+
+struct d_node *luna_dlist_peek_head(struct d_list *list)
+{
+	return (list->count) ? list->head.next : NULL;
+}
+
+struct d_node *luna_dlist_peek_tail(struct d_list *list)
+{
+	return (list->count) ? list->head.prev : NULL;
 }
 
 void luna_dlist_add_head(struct d_list *list, struct d_node *node)
