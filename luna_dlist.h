@@ -20,7 +20,7 @@ struct d_list {
 void luna_dnode_init(struct d_node *node);
 void luna_dlist_init(struct d_list *list);
 
-uint32_t luna_dlist_size(struct d_list *list);
+uint32_t luna_dlist_size(const struct d_list *list);
 bool luna_dlist_is_empty(const struct d_list *list);
 
 struct d_node *luna_dlist_peek_head(const struct d_list *list);
